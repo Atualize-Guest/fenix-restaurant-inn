@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { IMAGES } from './images';
 import { SUITES } from './suites';
 import Carousel from './Carousel';
+import GalleryCarousel from './GalleryCarousel';
 import { WHATSAPP_NUMBER, BOOKING_URL } from './config';
 import { captureTracking, trackWhatsappClick } from './tracking';
 
@@ -30,9 +31,6 @@ const NAV_LINKS = [
   { id: 'faq', label: 'FAQ' },
   { id: 'contato', label: 'Contato' },
 ];
-
-/** Quantas fotos da galeria aparecem antes de clicar em "Mostrar Mais". */
-const GALERIA_PASSO = 12;
 
 const REVIEWS = [
   {
@@ -98,11 +96,32 @@ const FAQS = [
 const waLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-const formatCaption = (imgName: string) =>
-  imgName
+/** Palavras que chegam sem acento no nome do arquivo. */
+const ACENTOS: Record<string, string> = {
+  suite: 'suíte',
+  familia: 'família',
+  cafe: 'café',
+  manha: 'manhã',
+  economica: 'econômica',
+  area: 'área',
+  refeicao: 'refeição',
+  decoracao: 'decoração',
+};
+
+/** "pousada-fenix-litoral-pr-suite-familia-cama-2.webp" -> "Suíte família cama" */
+const formatCaption = (imgName: string) => {
+  const texto = imgName
     .replace(/\.[^/.]+$/, '')
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .replace(/^a[a-z]-/, '')
+    .replace(/^pousada-(restaurante-)?fenix-/, '')
+    .replace(/^(litoral-pr|pontal-do-parana|praia-de-leste)-/, '')
+    .replace(/-(nova|v\d)\b/g, '')
+    .replace(/-\d+$/, '')
+    .split('-')
+    .map((p) => ACENTOS[p] ?? p)
+    .join(' ');
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+};
 
 interface LightboxFoto {
   src: string;
@@ -117,10 +136,16 @@ export default function App() {
 
   // 2. Galeria
   const [currentCategory, setCurrentCategory] = useState<GalleryCategory>('quartos');
-  const [itemsShown, setItemsShown] = useState(GALERIA_PASSO);
 
-  const images = IMAGES[currentCategory] || [];
-  const visibleImages = images.slice(0, itemsShown);
+  const galeriaFotos = useMemo(
+    () =>
+      (IMAGES[currentCategory] || []).map((nome) => ({
+        src: `fotos-fenix/${currentCategory}/${nome}`,
+        thumb: `fotos-fenix/thumbs/${currentCategory}/${nome.replace(/\.[^/.]+$/, '')}.webp`,
+        alt: formatCaption(nome),
+      })),
+    [currentCategory],
+  );
 
   // 3. Depoimentos
   const [currentReviewIdx, setCurrentReviewIdx] = useState(0);
@@ -164,14 +189,7 @@ export default function App() {
     };
   }, [lightbox, navigateLightbox]);
 
-  const abrirGaleriaNoLightbox = (idx: number) =>
-    setLightbox({
-      fotos: images.map((nome) => ({
-        src: `fotos-fenix/${currentCategory}/${nome}`,
-        alt: formatCaption(nome),
-      })),
-      idx,
-    });
+  const abrirGaleriaNoLightbox = (idx: number) => setLightbox({ fotos: galeriaFotos, idx });
 
   // 6. Menu mobile
   const [menuOpen, setMenuOpen] = useState(false);
@@ -204,6 +222,7 @@ export default function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -213,11 +232,10 @@ export default function App() {
     const elements = document.querySelectorAll('.animate-on-scroll');
     elements.forEach((el) => observer.observe(el));
 
-    return () => {
-      elements.forEach((el) => observer.unobserve(el));
-    };
+    return () => observer.disconnect();
   }, []);
 
+  const categoriaAtual = GALLERY_CATEGORIES.find((c) => c.key === currentCategory)!;
   const totalFotos = Object.values(IMAGES).reduce((soma, lista) => soma + lista.length, 0);
 
   return (
@@ -500,8 +518,8 @@ export default function App() {
             <span className="section-badge animate-on-scroll">Galeria de Fotos</span>
             <h2 className="section-title animate-on-scroll">Explore as fotos da nossa pousada</h2>
             <p className="section-subtitle animate-on-scroll">
-              São {totalFotos} fotos reais das nossas instalações. Escolha uma categoria e clique em
-              qualquer imagem para ampliar.
+              São {totalFotos} fotos reais das nossas instalações. Escolha uma categoria, navegue
+              pelas setas ou miniaturas e clique na foto para ampliar.
             </p>
           </div>
 
@@ -513,54 +531,32 @@ export default function App() {
                 role="tab"
                 aria-selected={currentCategory === cat.key}
                 className={`tab-btn ${currentCategory === cat.key ? 'active' : ''}`}
-                onClick={() => {
-                  setCurrentCategory(cat.key);
-                  setItemsShown(GALERIA_PASSO);
-                }}
+                onClick={() => setCurrentCategory(cat.key)}
               >
                 {cat.label} <span className="tab-count">{IMAGES[cat.key].length}</span>
               </button>
             ))}
           </div>
 
-          <div className="gallery-grid" id="galleryGrid">
-            {visibleImages.map((imgName, i) => {
-              const caption = formatCaption(imgName);
-              return (
-                <button
-                  type="button"
-                  className="gallery-item animate-on-scroll"
-                  key={imgName}
-                  onClick={() => abrirGaleriaNoLightbox(i)}
-                  aria-label={`Ampliar foto: ${caption}`}
+          <div className="gallery-stage" role="tabpanel" aria-label={categoriaAtual.label}>
+            <GalleryCarousel
+              key={currentCategory}
+              fotos={galeriaFotos}
+              titulo={categoriaAtual.label}
+              onExpand={abrirGaleriaNoLightbox}
+              cta={
+                <a
+                  href={waLink(`Olá! Vim pelo site da Pousada Fênix, vi as fotos de ${categoriaAtual.label} e quero consultar disponibilidade.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  onClick={() => trackWhatsappClick('galeria', { categoria: categoriaAtual.label })}
                 >
-                  <img
-                    src={`fotos-fenix/${currentCategory}/${imgName}`}
-                    alt={caption}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="gallery-overlay">
-                    <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
-                  </span>
-                </button>
-              );
-            })}
+                  <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar disponibilidade
+                </a>
+              }
+            />
           </div>
-
-          {itemsShown < images.length && (
-            <div className="text-center mt-4">
-              <button
-                type="button"
-                id="btnShowMore"
-                className="btn btn-primary"
-                onClick={() => setItemsShown((prev) => prev + GALERIA_PASSO)}
-              >
-                Mostrar mais {Math.min(GALERIA_PASSO, images.length - itemsShown)} fotos
-                <span className="btn-hint">({itemsShown} de {images.length})</span>
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
@@ -727,7 +723,7 @@ export default function App() {
 
           <div className="contato-mapa animate-on-scroll">
             <iframe
-              src="https://www.google.com/maps?q=R.+D%C3%A1rio+Veloso,+287+-+Praia+de+Leste,+Pontal+do+Paran%C3%A1+-+PR,+83255-000&output=embed"
+              src="https://www.google.com/maps?q=R.+D%C3%A1rio+Veloso,+287+-+Praia+de+Leste,+Pontal+do+Paran%C3%A1+-+PR,+83255-000&z=15&hl=pt-BR&output=embed"
               style={{ border: 0, width: '100%', height: '100%', minHeight: '380px', borderRadius: '18px' }}
               allowFullScreen={true}
               loading="lazy"

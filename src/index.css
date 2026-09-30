@@ -338,7 +338,7 @@ img {
     padding-top: clamp(6.5rem, 5rem + 4vw, 8rem);
     padding-bottom: clamp(5rem, 3.5rem + 4vw, 6.5rem);
     text-align: center;
-    background-image: url('/fotos-fenix/pousada-fenix-praia-de-leste-vista-aerea.jpg');
+    background-image: url('/fotos-fenix/pousada-fenix-praia-de-leste-vista-aerea.webp');
     background-size: cover;
     background-position: center;
     /* O scrim do texto e o blur dele passam da borda: contem o transbordo */
@@ -346,26 +346,59 @@ img {
 }
 
 /*
- * Overlay do hero — quase transparente no miolo.
+ * Overlay do hero — um unico gradiente, sem "caixa" atras do texto.
  *
- * Antes: lavado creme de ate 88% de opacidade cobrindo a tela inteira, que
- * praticamente apagava a foto. Agora o escurecimento fica concentrado ATRAS
- * DO TEXTO (ver .hero-content::before) e aqui sobra so uma velatura de topo
- * e base, para o menu fixo e a onda terem onde apoiar. O mar, a praia, a
- * orla e o ceu ficam com apenas 2% de velatura.
+ * Antes o contraste vinha de um retangulo escuro com blur(17px) ancorado no
+ * bloco de texto (.hero-content::before). No celular passava despercebido,
+ * mas no desktop aparecia como uma tarja cinza borrada, com cantos visiveis,
+ * no meio da foto. Agora o escurecimento e uma elipse larga e suave centrada
+ * no texto (dimensionada pela tela, nao pela caixa do texto), somada a uma
+ * velatura leve no topo e na base para o menu e a onda.
  *
- * Medido: escurecimento medio da tela caiu de ~70% para ~29%.
+ * A elipse e mais larga que o bloco de texto, entao as pontas das linhas
+ * continuam dentro da area escura — o problema que reprovava a versao
+ * antiga com elipse ancorada na caixa. Contraste conferido sobre os pixels
+ * reais da foto em 390, 768, 1280 e 1920px (ver README/commit).
  */
 .hero-bg-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(12, 14, 18, 0.24) 0%,
-        rgba(12, 14, 18, 0.02) 22%,
-        rgba(12, 14, 18, 0.02) 78%,
-        rgba(12, 14, 18, 0.24) 100%
-    );
+    background:
+        radial-gradient(
+            ellipse 68% 56% at 50% 52%,
+            rgba(12, 14, 18, 0.64) 0%,
+            rgba(12, 14, 18, 0.58) 48%,
+            rgba(12, 14, 18, 0.30) 80%,
+            rgba(12, 14, 18, 0.14) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(12, 14, 18, 0.26) 0%,
+            rgba(12, 14, 18, 0) 22%,
+            rgba(12, 14, 18, 0) 78%,
+            rgba(12, 14, 18, 0.26) 100%
+        );
+}
+
+/* Celular e tablet: o texto ocupa quase a largura toda, a elipse abre mais */
+@media (max-width: 1023px) {
+    .hero-bg-overlay {
+        background:
+            radial-gradient(
+                ellipse 110% 50% at 50% 50%,
+                rgba(12, 14, 18, 0.62) 0%,
+                rgba(12, 14, 18, 0.56) 50%,
+                rgba(12, 14, 18, 0.28) 85%,
+                rgba(12, 14, 18, 0.14) 100%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(12, 14, 18, 0.26) 0%,
+                rgba(12, 14, 18, 0) 22%,
+                rgba(12, 14, 18, 0) 78%,
+                rgba(12, 14, 18, 0.26) 100%
+            );
+    }
 }
 
 .hero-content {
@@ -373,29 +406,6 @@ img {
     z-index: 10;
     max-width: 820px;
     padding-inline: var(--space-gutter);
-}
-
-/*
- * Scrim suave ancorado no bloco de texto. Como acompanha a caixa do texto
- * (e nao a viewport), ele cobre exatamente onde a leitura acontece e some
- * no resto da foto. O blur dissolve as bordas: le como um brilho suave,
- * nao como um card.
- *
- * Opacidade 0.55 nao foi chutada — e o menor valor que atinge WCAG AA
- * (4.5:1 no subtitulo, 3:1 no titulo) nos tres breakpoints, calculado
- * compondo o gradiente sobre os pixels reais da foto.
- * Resultado: p5 >= 5.0:1 em todos, 0% da area do texto reprovada.
- */
-.hero-content::before {
-    content: '';
-    position: absolute;
-    inset: -30px -20px;
-    z-index: -1;
-    /* Retangulo arredondado, nao elipse: elipse deixa as pontas das linhas
-       de texto fora da area escurecida (testado, reprovava no contraste). */
-    border-radius: 36px;
-    background: rgba(12, 14, 18, 0.55);
-    filter: blur(17px);
 }
 
 .hero-badge {
@@ -699,9 +709,11 @@ input:checked + .slider:before {
     }
 }
 
+/* 6 suites: 3 colunas fecham 2 linhas cheias. Com 4 colunas sobravam 2 cards
+   encostados a esquerda na segunda linha. */
 @media (min-width: 992px) {
     .suites-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -887,86 +899,323 @@ input:checked + .slider:before {
     transition: var(--transition);
 }
 
-.tab-btn:hover, .tab-btn.active {
+.tab-btn.active {
     background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-gold) 100%);
     color: #fff;
     border-color: transparent;
     box-shadow: 0 6px 18px rgba(243, 112, 33, 0.25);
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-grid);
-}
-
-/* 4 colunas só a partir do desktop: em tablet a foto em retrato ficava
-   miniatura demais (163px de largura). */
-@media (min-width: 992px) {
-    .gallery-grid {
-        grid-template-columns: repeat(4, 1fr);
+@media (hover: hover) {
+    /* Hover mais discreto que a aba ativa, para nao parecer que ha duas selecionadas */
+    .tab-btn:not(.active):hover {
+        background: #fff;
+        color: var(--accent-primary);
+        border-color: rgba(243, 112, 33, 0.45);
     }
 }
 
-/* 3:4 = proporção nativa de 54 das 57 fotos de quarto. Antes o box era quase
-   quadrado e cortava quase metade da altura de cada foto. */
-.gallery-item {
+/*
+ * Carrossel da galeria: 1 foto grande em retrato + 3 miniaturas das proximas.
+ * Substitui a grade antiga, que ficava vazia ao trocar de categoria (os itens
+ * novos nasciam com .animate-on-scroll e o observer nunca os enxergava).
+ */
+.gallery-stage {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.gcar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+    border-radius: 24px;
+}
+
+.gcar:focus-visible {
+    outline: 3px solid var(--accent-primary);
+    outline-offset: 6px;
+}
+
+@media (min-width: 860px) {
+    .gcar {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: stretch;
+    }
+}
+
+/* --- Foto em destaque --- */
+.gcar-main {
     position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.35);
+    isolation: isolate;
+}
+
+/* A propria foto, desfocada, preenche as sobras quando a foto e paisagem */
+.gcar-main-backdrop {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    max-width: none;
+    object-fit: cover;
+    filter: blur(28px) brightness(0.92) saturate(1.15);
+    z-index: -1;
+}
+
+.gcar-main-btn {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 100%;
     padding: 0;
-    background: var(--bg-tertiary);
-    font: inherit;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 2px solid var(--border-color);
-    box-shadow: var(--shadow-main);
-    cursor: pointer;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.gcar-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: gcar-fade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gcar-fade {
+    from { opacity: 0; transform: scale(1.02); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.gcar-zoom {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.55);
+    color: #fff;
+    font-size: 0.9rem;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     transition: var(--transition);
 }
 
-.gallery-item:focus-visible {
+.gcar-main-btn:hover .gcar-zoom {
+    background: var(--accent-primary);
+}
+
+.gcar-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text-main);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    transition: var(--transition);
+}
+
+.gcar-arrow.prev { left: 12px; }
+.gcar-arrow.next { right: 12px; }
+
+.gcar-arrow:hover {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+.gcar-arrow:focus-visible,
+.gcar-thumb:focus-visible,
+.gcar-main-btn:focus-visible {
     outline: 3px solid var(--accent-primary);
     outline-offset: 3px;
 }
 
-.gallery-item img {
+/* --- Lateral: contador, legenda e proximas fotos --- */
+.gcar-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+.gcar-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: auto;
+    padding-bottom: 1.5rem;
+}
+
+.gcar-head h3 {
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text-main);
+}
+
+.gcar-head p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    max-width: 36ch;
+}
+
+.gcar-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gcar-counter {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.gcar-counter strong {
+    font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--accent-primary);
+    line-height: 1;
+}
+
+.gcar-progress {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--bg-tertiary);
+    overflow: hidden;
+}
+
+.gcar-progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-gold));
+    border-radius: 4px;
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gcar-caption {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
+    min-height: 1.6em;
+}
+
+.gcar-next-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.gcar-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 0.4rem + 0.8vw, 1rem);
+}
+
+.gcar-thumb {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    cursor: pointer;
+    box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.4);
+    transition: var(--transition);
+}
+
+.gcar-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: var(--transition);
 }
 
-.gallery-item:hover img {
-    transform: scale(1.06) rotate(0.5deg);
-}
-
-.gallery-overlay {
+.gcar-thumb::after {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(34, 37, 42, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid transparent;
     transition: var(--transition);
 }
 
-.gallery-item:hover .gallery-overlay {
-    opacity: 1;
+.gcar-thumb:hover {
+    transform: translateY(-4px);
 }
 
-.gallery-overlay i {
-    font-size: 1.5rem;
-    color: #fff;
-    background-color: var(--accent-primary);
-    padding: 14px;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(243, 112, 33, 0.4);
+.gcar-thumb:hover::after {
+    border-color: var(--accent-primary);
+}
+
+.gcar-thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* Celular: destaque em largura cheia; o contador vira uma linha compacta */
+@media (max-width: 859px) {
+    /* No celular o titulo repete a aba ativa: fica so o CTA, depois das miniaturas */
+    .gcar-head {
+        order: 3;
+        align-items: stretch;
+        margin: 0;
+        padding: 0.5rem 0 0;
+    }
+
+    .gcar-head h3,
+    .gcar-head p {
+        display: none;
+    }
+
+    .gcar-main {
+        max-height: 72svh;
+        margin-inline: auto;
+        width: 100%;
+    }
+
+    .gcar-meta {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 6px;
+    }
+
+    .gcar-caption {
+        grid-column: 1 / -1;
+        font-size: 0.95rem;
+    }
+
+    .gcar-arrow {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gcar-main-img { animation: none; }
 }
 
 /* Reviews Section (Depoimentos) */
@@ -1067,6 +1316,11 @@ input:checked + .slider:before {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+/* Em coluna flex o selo esticava na largura toda */
+.contato-info .section-badge {
+    align-self: flex-start;
 }
 
 .contact-details {
@@ -1897,13 +2151,6 @@ body {
     background-color: rgba(255, 255, 255, 0.25);
 }
 
-.btn-hint {
-    margin-left: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    opacity: 0.75;
-}
-
 /* Fotos em retrato: aproveita a altura da tela em vez de 72vh fixos */
 .lightbox-content {
     max-width: min(92vw, 720px);
@@ -1915,13 +2162,6 @@ body {
 @media (min-width: 992px) {
     .lightbox-content {
         max-height: 82vh;
-    }
-}
-
-/* 3 colunas do celular grande ate o tablet */
-@media (min-width: 576px) and (max-width: 991px) {
-    .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -1948,14 +2188,15 @@ body {
     background-color: rgba(34, 37, 42, 0.55);
 }
 
-@media (max-width: 767px) {
+/* Abaixo de 992px existe o CTA fixo (76px) cobrindo a base do hero: o
+   credito sobe para ficar visivel e cabe numa linha so. */
+@media (max-width: 991px) {
     .hero-credit {
         right: 8px;
-        bottom: 68px;
-        font-size: 0.62rem;
-        padding: 2px 7px;
-        max-width: 190px;
-        text-align: right;
+        bottom: calc(76px + 1.5rem);
+        font-size: 0.6rem;
+        padding: 2px 8px;
+        white-space: nowrap;
     }
 }
 
@@ -2136,6 +2377,5 @@ body {
 .grid .animate-on-scroll:nth-child(2) { transition-delay: 0.1s; }
 .grid .animate-on-scroll:nth-child(3) { transition-delay: 0.2s; }
 .grid .animate-on-scroll:nth-child(4) { transition-delay: 0.3s; }
-.suites-grid .suite-card:nth-child(2) { transition-delay: 0.1s; }
-.suites-grid .suite-card:nth-child(3) { transition-delay: 0.2s; }
-.suites-grid .suite-card:nth-child(4) { transition-delay: 0.3s; }
+.suites-grid .suite-card:nth-child(3n+2) { transition-delay: 0.1s; }
+.suites-grid .suite-card:nth-child(3n) { transition-delay: 0.2s; }

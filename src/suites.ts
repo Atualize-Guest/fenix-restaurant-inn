@@ -45,9 +45,9 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte com Ar Condicionado (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-cama-1.png', alt: 'Suíte com Ar Condicionado - Cama de casal, TV e ar' },
-      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-cama-2.png', alt: 'Suíte com Ar Condicionado - Cama vista de outro ângulo' },
-      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-banheiro-1.png', alt: 'Suíte com Ar Condicionado - Banheiro privativo' },
+      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-cama-1.webp', alt: 'Suíte com Ar Condicionado - Cama de casal, TV e ar' },
+      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-cama-2.webp', alt: 'Suíte com Ar Condicionado - Cama vista de outro ângulo' },
+      { arquivo: Q + 'pousada-fenix-suite-ar-condicionado-banheiro-1.webp', alt: 'Suíte com Ar Condicionado - Banheiro privativo' },
     ],
     tabelaPrecos: [
       { hospedes: 2, semCafe: 'R$ 180', comCafe: 'R$ 230' },
@@ -71,10 +71,10 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte com Ventilador (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'suite-ventilador-nova-1.jpg', alt: 'Suíte com Ventilador - Cama de casal, TV, frigobar e ventilador' },
-      { arquivo: Q + 'suite-ventilador-nova-2.jpg', alt: 'Suíte com Ventilador - Banheiro privativo com box de vidro e chuveiro' },
-      { arquivo: Q + 'suite-ventilador-nova-3.jpg', alt: 'Suíte com Ventilador - Vista do quarto e acesso ao banheiro' },
-      { arquivo: Q + 'suite-ventilador-nova-4.jpg', alt: 'Suíte com Ventilador - Vista da porta de entrada, frigobar e estante' },
+      { arquivo: Q + 'suite-ventilador-nova-1.webp', alt: 'Suíte com Ventilador - Cama de casal, TV, frigobar e ventilador' },
+      { arquivo: Q + 'suite-ventilador-nova-2.webp', alt: 'Suíte com Ventilador - Banheiro privativo com box de vidro e chuveiro' },
+      { arquivo: Q + 'suite-ventilador-nova-3.webp', alt: 'Suíte com Ventilador - Vista do quarto e acesso ao banheiro' },
+      { arquivo: Q + 'suite-ventilador-nova-4.webp', alt: 'Suíte com Ventilador - Vista da porta de entrada, frigobar e estante' },
     ],
     tabelaPrecos: [
       { hospedes: 2, semCafe: 'R$ 130', comCafe: 'R$ 180' },
@@ -98,11 +98,11 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte com Hidromassagem (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-cama-1.png', alt: 'Cama queen de casal da suíte com hidromassagem' },
-      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheira-1.png', alt: 'Banheira de hidromassagem com espuma e TV Netflix' },
-      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheira-2.jpg', alt: 'Pia do banheiro e hidromassagem' },
-      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-cama-2.png', alt: 'Cama de casal vista com espelho decorativo' },
-      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheiro-1.png', alt: 'Banheiro com box de vidro e chuveiro' },
+      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-cama-1.webp', alt: 'Cama queen de casal da suíte com hidromassagem' },
+      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheira-1.webp', alt: 'Banheira de hidromassagem com espuma e TV Netflix' },
+      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheira-2.webp', alt: 'Pia do banheiro e hidromassagem' },
+      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-cama-2.webp', alt: 'Cama de casal vista com espelho decorativo' },
+      { arquivo: Q + 'pousada-fenix-suite-hidromassagem-banheiro-1.webp', alt: 'Banheiro com box de vidro e chuveiro' },
     ],
     tabelaPrecos: [
       { hospedes: 1, semCafe: 'R$ 240', comCafe: 'R$ 265' },
@@ -127,11 +127,11 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte Tripla (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-1.jpg', alt: 'Suíte Tripla - Cama de casal, frigobar e estante' },
-      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-2.png', alt: 'Suíte Tripla - Quarto conjugado com cama de solteiro e cabeceira rosa' },
-      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-3.jpg', alt: 'Suíte Tripla - Visão ampla de ambas as camas' },
-      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-4.png', alt: 'Suíte Tripla - Detalhe do quarto de solteiro com janela' },
-      { arquivo: Q + 'pousada-fenix-suite-tripla-banheiro-1.png', alt: 'Suíte Tripla - Banheiro privativo com pia e box de vidro' },
+      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-1.webp', alt: 'Suíte Tripla - Cama de casal, frigobar e estante' },
+      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-2.webp', alt: 'Suíte Tripla - Quarto conjugado com cama de solteiro e cabeceira rosa' },
+      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-3.webp', alt: 'Suíte Tripla - Visão ampla de ambas as camas' },
+      { arquivo: Q + 'pousada-fenix-suite-tripla-cama-4.webp', alt: 'Suíte Tripla - Detalhe do quarto de solteiro com janela' },
+      { arquivo: Q + 'pousada-fenix-suite-tripla-banheiro-1.webp', alt: 'Suíte Tripla - Banheiro privativo com pia e box de vidro' },
     ],
     tabelaPrecos: [
       { hospedes: 2, semCafe: 'R$ 238', comCafe: 'R$ 288' },
@@ -156,9 +156,9 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte Família (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'suite-familia-nova-1.png', alt: 'Suíte Família - Visão geral com cama de solteiro, beliche, cortina lilás e TV na parede' },
-      { arquivo: Q + 'suite-familia-nova-2.jpg', alt: 'Suíte Família - Porta de entrada (Quarto 14), janela com cortina lilás, frigobar e ventilador' },
-      { arquivo: Q + 'suite-familia-nova-3.jpg', alt: 'Suíte Família - Vista do quarto conjugado com beliche, cama e nicho para roupas com cobertores' },
+      { arquivo: Q + 'suite-familia-nova-1.webp', alt: 'Suíte Família - Visão geral com cama de solteiro, beliche, cortina lilás e TV na parede' },
+      { arquivo: Q + 'suite-familia-nova-2.webp', alt: 'Suíte Família - Porta de entrada (Quarto 14), janela com cortina lilás, frigobar e ventilador' },
+      { arquivo: Q + 'suite-familia-nova-3.webp', alt: 'Suíte Família - Vista do quarto conjugado com beliche, cama e nicho para roupas com cobertores' },
     ],
     tabelaPrecos: [
       { hospedes: 4, semCafe: 'R$ 525', comCafe: 'R$ 625' },
@@ -184,9 +184,9 @@ export const SUITES: Suite[] = [
     ctaLabel: 'Consultar Disponibilidade',
     mensagem: 'Olá! Vim pelo site e quero reservar a Suíte Econômica (%CAFE%).',
     fotos: [
-      { arquivo: Q + 'suite-economica-nova-v2-1.jpg', alt: 'Suíte Econômica - Cama de solteiro, frigobar, TV na parede e janela ampla' },
-      { arquivo: Q + 'suite-economica-nova-v2-2.jpg', alt: 'Suíte Econômica - Visão ampla com beliche de madeira, cama de solteiro, TV, frigobar e ventilador' },
-      { arquivo: Q + 'suite-economica-nova-v2-3.jpg', alt: 'Suíte Econômica - Quarto com cama de casal, cama de solteiro, ar-condicionado e toalhas dobradas' },
+      { arquivo: Q + 'suite-economica-nova-v2-1.webp', alt: 'Suíte Econômica - Cama de solteiro, frigobar, TV na parede e janela ampla' },
+      { arquivo: Q + 'suite-economica-nova-v2-2.webp', alt: 'Suíte Econômica - Visão ampla com beliche de madeira, cama de solteiro, TV, frigobar e ventilador' },
+      { arquivo: Q + 'suite-economica-nova-v2-3.webp', alt: 'Suíte Econômica - Quarto com cama de casal, cama de solteiro, ar-condicionado e toalhas dobradas' },
     ],
     tabelaPrecos: [
       { hospedes: 3, semCafe: 'R$ 350', comCafe: 'R$ 425' },
